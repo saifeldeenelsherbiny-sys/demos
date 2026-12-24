@@ -476,6 +476,37 @@ html[lang="en"] .kicker{letter-spacing:.1em}
     </div>
   </section>
 
+  <section class="sec" id="review">
+    <style>
+      #review .rv-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 20px;box-shadow:var(--shadow-1);text-align:center;max-width:640px;margin:0 auto}
+      #review .rv-stars{display:flex;gap:10px;justify-content:center;margin:18px 0 4px;direction:ltr}
+      #review .rv-star{width:54px;height:54px;border-radius:15px;border:1px solid var(--line);background:#F7FAFA;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+      #review .rv-star:hover{transform:translateY(-2px);border-color:var(--teal2)}
+      #review .rv-star svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.32}
+      #review .rv-star.on{background:linear-gradient(180deg,#E9FBF8,#D8F7F1);border-color:var(--teal2)}
+      #review .rv-star.on svg{fill:var(--teal2);stroke:var(--teal2);opacity:1}
+      #review .rv-hint{opacity:.62;font-size:.95rem;margin-top:12px}
+      #review .rv-cta{display:none;margin-top:16px}
+      #review .rv-cta.show{display:block}
+      #review .rv-cta .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none;box-shadow:var(--shadow-1);flex:0 0 auto}
+      #review .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+      @media(max-width:420px){#review .rv-star{width:48px;height:48px}}
+    </style>
+    <div class="wrap">
+      <div class="rv-card reveal">
+        <div class="kicker" data-ar="تقييم العيادة" data-en="Clinic rating">تقييم العيادة</div>
+        <h2 data-ar="قيّمنا على جوجل" data-en="Rate us on Google">قيّمنا على جوجل</h2>
+        <p class="sub" data-ar="التقييم بيتكتب على جوجل ماب وتشوفه الناس لما تدوّر على العيادة." data-en="Your review is posted on Google Maps, where people see it when they search for the clinic.">التقييم بيتكتب على جوجل ماب وتشوفه الناس لما تدوّر على العيادة.</p>
+        <div class="rv-stars" role="group" aria-label="rating"><button type="button" class="rv-star" data-v="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.8l6-.9L12 3.4Z"/></svg><span class="sr" data-ar="نجمة 1 من 5" data-en="Star 1 of 5">نجمة 1 من 5</span></button><button type="button" class="rv-star" data-v="2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.8l6-.9L12 3.4Z"/></svg><span class="sr" data-ar="نجمة 2 من 5" data-en="Star 2 of 5">نجمة 2 من 5</span></button><button type="button" class="rv-star" data-v="3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.8l6-.9L12 3.4Z"/></svg><span class="sr" data-ar="نجمة 3 من 5" data-en="Star 3 of 5">نجمة 3 من 5</span></button><button type="button" class="rv-star" data-v="4" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.8l6-.9L12 3.4Z"/></svg><span class="sr" data-ar="نجمة 4 من 5" data-en="Star 4 of 5">نجمة 4 من 5</span></button><button type="button" class="rv-star" data-v="5" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.8l6-.9L12 3.4Z"/></svg><span class="sr" data-ar="نجمة 5 من 5" data-en="Star 5 of 5">نجمة 5 من 5</span></button></div>
+        <div class="rv-hint" id="rvhint" data-ar="اضغط على النجوم لتختار تقييمك." data-en="Tap the stars to choose your rating.">اضغط على النجوم لتختار تقييمك.</div>
+        <div class="rv-cta" id="rvcta">
+          <a class="btn btn-dark" href="https://search.google.com/local/writereview?placeid=ChIJSWgUQEGj9xQRziHtFerNpZo" target="_blank" rel="noopener"><span data-ar="كمّل تقييمك على جوجل" data-en="Finish your review on Google">كمّل تقييمك على جوجل</span></a>
+        </div>
+      </div>
+    </div>
+    <script>(function(){var box=document.getElementById('review');if(!box)return;var stars=[].slice.call(box.querySelectorAll('.rv-star')),cta=document.getElementById('rvcta'),hint=document.getElementById('rvhint');stars.forEach(function(b){b.addEventListener('click',function(){var v=+b.getAttribute('data-v');stars.forEach(function(s){var on=+s.getAttribute('data-v')<=v;s.classList.toggle('on',on);s.setAttribute('aria-pressed',(+s.getAttribute('data-v')===v)?'true':'false')});cta.classList.add('show');if(hint)hint.style.display='none'})})})();</script>
+  </section>
+
   <section class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="cta-band reveal">
